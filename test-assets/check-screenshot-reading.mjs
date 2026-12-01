@@ -146,7 +146,7 @@ try {
   await main.dialog.getByLabel(/student's name/i).fill("Test Student");
   await main.dialog.locator("#class-text").fill("MWF 9:00-9:50");
   await main.dialog.getByRole("button", { name: "Add student", exact: true }).click();
-  await main.page.getByRole("button", { name: /fill schedule for me/i }).click();
+  await main.page.getByRole("button", { name: /^fill week$/i }).click();
   await main.page.getByRole("dialog", { name: /add a student/i }).waitFor({ state: "detached" });
   console.log("PASS  Main page: added a student and filled the schedule");
   await main.page.close();
