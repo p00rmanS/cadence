@@ -87,5 +87,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
+    // Some screen tests take about 5 seconds on GitHub's slower computers; the 5 s default made them fail at random.
+    testTimeout: 15000,
   },
 }));
